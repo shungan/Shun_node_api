@@ -1,0 +1,26 @@
+const express = require('express');
+const app = express();
+const PORT = 3000;
+
+//Simple GET route
+
+app.get('/',(req,res) => {
+  res.send('Welcome to my first API program with node.js');
+  });
+  
+//Another route to return some users data defined
+
+app.get('/users',(req,res) => {
+
+ const users = [
+   { id: 1, name: 'Shun' },
+   { id: 2, name: 'Pooja' }
+   ];
+   res.json(users);
+   });
+   
+   //Start server
+   
+   app.listen(PORT, () => {
+    console.log('server running on http://localhost:${PORT}');
+    });
